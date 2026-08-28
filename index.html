@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fake Job Posting Detection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-text {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6b7280;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .check-section {
+            margin-top: 50px;
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .check-section h2 {
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+        form {
+            max-width: 650px;
+            margin: 30px auto 0;
+            text-align: left;
+        }
+
+        form label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        form select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        form .btn {
+            border: none;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .check-section p {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .how {
+            margin-top: 50px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .step-number {
+            background: #2563eb;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .cards,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">🔍 Fake Job Detector</div>
+        <div class="nav-text">Machine Learning Based Job Verification</div>
+    </div>
+
+    <section class="hero">
+        <h1>Fake Job Posting Detection</h1>
+
+        <p>
+            A Machine Learning based system that helps identify whether
+            an online job posting is likely to be Genuine or Fake.
+        </p>
+    </section>
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Why Use Our System?</h2>
+            <p>Check important characteristics of a job posting before applying.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>Machine Learning</h3>
+                <p>
+                    Our trained machine learning model analyzes
+                    job-posting characteristics.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>Fraud Detection</h3>
+                <p>
+                    The system predicts whether a job posting
+                    is likely to be genuine or fake.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Quick Result</h3>
+                <p>
+                    Enter the job details and receive a prediction
+                    within seconds.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="check-section">
+
+            <h2>🔎 Check a Job Posting</h2>
+
+            <p>
+                Want to know whether a job posting looks genuine?
+                Check it using our machine learning system.
+            </p>
+
+            <a href="#job-form" class="btn">
+                Check Job Now
+            </a>
+
+        </div>
+
+        <div class="how">
+
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Three simple steps</p>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter Job Details</h3>
+                    <p>
+                        Provide information about the job posting,
+                        such as employment type, experience and industry.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Machine Learning Analysis</h3>
+                    <p>
+                        The trained model analyzes the selected
+                        characteristics of the job.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Prediction</h3>
+                    <p>
+                        The system displays whether the posting
+                        is predicted as Genuine or Fake.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="container" id="job-form">
+
+        <div class="check-section">
+
+            <h2>🔍 Check Your Job Posting</h2>
+
+            <p>
+                Enter the job characteristics below and our
+                machine learning model will make a prediction.
+            </p>
+
+            <form action="/predict" method="POST">
+
+                <label>Telecommuting</label>
+                <select name="telecommuting" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+
+                <label>Company Logo Available</label>
+                <select name="has_company_logo" required>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+
+                <label>Application Has Questions</label>
+                <select name="has_questions" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+
+                <label>Employment Type</label>
+                <select name="employment_type" required>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Temporary">Temporary</option>
+                </select>
+
+                <label>Required Experience</label>
+                <select name="required_experience" required>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Entry level">Entry level</option>
+                    <option value="Associate">Associate</option>
+                    <option value="Mid-Senior level">Mid-Senior level</option>
+                    <option value="Executive">Executive</option>
+                    <option value="Internship">Internship</option>
+                </select>
+
+                <label>Required Education</label>
+                <select name="required_education" required>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                    <option value="Master's Degree">Master's Degree</option>
+                    <option value="High School or equivalent">High School or equivalent</option>
+                    <option value="Associate Degree">Associate Degree</option>
+                </select>
+
+                <label>Industry</label>
+                <select name="industry" required>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Information Technology and Services">Information Technology and Services</option>
+                    <option value="Computer Software">Computer Software</option>
+                    <option value="Financial Services">Financial Services</option>
+                    <option value="Internet">Internet</option>
+                    <option value="Education">Education</option>
+                </select>
+
+                <label>Function</label>
+                <select name="function" required>
+                    <option value="Unknown">Unknown</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Finance">Finance</option>
+                </select>
+
+                <button type="submit" class="btn">
+                    🔍 Check Job
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>Fake Job Posting Detection | Machine Learning Project</p>
+    </div>
+
+</body>
+</html>S
